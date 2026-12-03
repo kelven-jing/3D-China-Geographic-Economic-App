@@ -21,7 +21,7 @@
   - 绝不使用全省平均值掩盖低收入群体真实困境；缺失细分数据时明确标注“暂无可比细分数据”。
 - **人口大流动**：第七次全国人口普查跨省 **71 条人口输送通道（100% 覆盖全部 34 个省级行政区，每省均 >= 2 条关联廊道）** 3D 贝塞尔光线，支持全国分流向层级透明度、选省聚焦（流入赤陶红 / 流出松石绿分色 + 方向箭头 + 移动流光粒子）及面板动态廊道展示。
 - **自动化验收实录**：
-  - 数据审计：`scripts/audit_data.py` 退出码 `0`；CDP 回归：`scripts/test_browser_cdp.py` **28/28 项通过**（含 34/34 省迁移动画实测 `minArcs=2`、`moved=5/5`）；防遮挡测试：`scripts/test_hover_dwell_anti_occlusion.py` 全过。
+  - 数据审计：`scripts/audit_data.py` 退出码 `0`；CDP 回归：`scripts/test_browser_cdp.py` **30/30 项通过**（含 34/34 省迁移动画实测 `minArcs=2`、`moved=5/5` 与中英双语切换回归）；防遮挡测试：`scripts/test_hover_dwell_anti_occlusion.py` 全过。
   - 截图存档：`public/screenshots/`（含 V7 最新 10 张高分辨率实测截图）。
   - 控制台日志：0 错误（Console Errors: 0，Unhandled Promise Rejections: 0）。
 - **V5 终极集大成版工程基线 (参考项目自然美学 + 本地豪华深度资料全量融合)**：
@@ -67,3 +67,15 @@
      - 清理 ~2MB 零引用死资产（`provinces.geojson`、`climate-grid.bin`、`elevation.json`、`landcover-2021.png`、`landcover.json`、`migration-matrix.json`、`places.json`、`detail-terrain/`、`methods.html`）。
   4. **两轮冷眼像素看图与全链路回归**：
      - Round 1 (31/40) 修复 10 项细节 + CSS `:where()` 优先级补丁后，Round 2 达成 **39/40 (`0` P0 阻塞)**；`audit_data.py`、`test_browser_cdp.py`（27/27）、`test_hover_dwell_anti_occlusion.py` 全部 PASS，**0 控制台错误**，9 张 V7 实测截图归档于 `public/screenshots/`。
+- **V7+ GitHub 开源交付、Zero-Build Pages、Data Audit CI 与中英双语国际化 (2026-12-03)**：
+  1. **GitHub 仓库与 Zero-Build 托管**：
+     - 远端仓库：`https://github.com/kelven-jing/3D-China-Geographic-Economic-App.git`（已初始化并推送至 `main`，初始提交 `ab704bb`；需用户在 GitHub `Settings -> Pages -> Build and deployment -> Source` 选择 **GitHub Actions** 后激活 `https://kelven-jing.github.io/3D-China-Geographic-Economic-App/`）。
+     - 仓库清洁隔离：新增 `.gitignore`（排除 `work/` 缓存、`*.lnk`、`打开网页.url` 等）与 `public/.nojekyll`；`.github/workflows/pages.yml` 直接零构建发布 `public/`。
+  2. **数据审计 CI 与双向徽章**：
+     - 新增 `.github/workflows/data-audit.yml`，在 `push`/`pull_request` 自动运行 `python scripts/audit_data.py`、`node --check public/js/**/*.js` 及 `elevation.bin`（`786432` B）/ `region-grid.bin`（`393216` B）体积断言。
+     - `README.md` 已重整为中英双语文档，嵌入 Data Audit CI、Zero-Build Pages 与 Live Demo 徽章及仓库相对路径链接。
+  3. **全量中英双语 (`ZH` / `EN`) 国际化**：
+     - 新增 `public/js/i18n/{en-provinces-part1.js,en-provinces-part2.js,en-meta.js,i18n.js}`，完整覆盖 34 省、8 深度省时序、22 地标、71 条人口流动廊道、9 大水系、3 条地理分界线、11 条权威数据源、30 年 `3.30%` 房贷本息测算及全部控制按钮。
+     - 工具栏右上角提供 `#btn-lang-toggle`（`EN` / `中文`）秒切语言并支持 `?lang=en|zh` 与 `localStorage` 记忆；英文长文案在 `.map-tools` 单行防换行约束下实测 `toolbarH=43px`、`overflow=False`。
+  4. **双语全链路验证**：
+     - `node --check` 全部通过；`python scripts/audit_data.py` 退出码 `0`；`python -u scripts/test_browser_cdp.py` 达成 **30/30 检查通过**、`0` 控制台错误，并刷新视觉核验截图 `08_english_national_overview.png` 与 `09_english_guangdong_economy.png`（确认无截断、无重叠、无残留中文标题）。
