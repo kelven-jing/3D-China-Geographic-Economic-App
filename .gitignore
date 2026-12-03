@@ -1,0 +1,16 @@
+# Headless Chrome test profiles & runtime artifacts (~280 MB)
+work/
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local agent/Windows launch shortcuts
+.taste-skill/
+*.lnk
+打开网页.url
+node_modules/

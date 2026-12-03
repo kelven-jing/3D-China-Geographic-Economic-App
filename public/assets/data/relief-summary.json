@@ -1,0 +1,209 @@
+{
+  "method": "768×512经纬格网与简化地区边界的栅格采样；负高程按0计，按纬度余弦近似面积加权。非精密地形统计，小岛和边界误差明显。",
+  "source": "./elevation.json",
+  "checked": "2026-11-15",
+  "regions": {
+    "0": {
+      "samples": 513,
+      "mean": 170,
+      "under500": 90,
+      "over3000": 0
+    },
+    "1": {
+      "samples": 539,
+      "mean": 720,
+      "under500": 55,
+      "over3000": 1
+    },
+    "2": {
+      "samples": 3251,
+      "mean": 410,
+      "under500": 69,
+      "over3000": 0
+    },
+    "3": {
+      "samples": 1713,
+      "mean": 490,
+      "under500": 54,
+      "over3000": 0
+    },
+    "4": {
+      "samples": 5501,
+      "mean": 1880,
+      "under500": 1,
+      "over3000": 8
+    },
+    "5": {
+      "samples": 2525,
+      "mean": 1130,
+      "under500": 3,
+      "over3000": 0
+    },
+    "6": {
+      "samples": 2374,
+      "mean": 240,
+      "under500": 88,
+      "over3000": 0
+    },
+    "7": {
+      "samples": 3074,
+      "mean": 350,
+      "under500": 75,
+      "over3000": 0
+    },
+    "8": {
+      "samples": 1494,
+      "mean": 290,
+      "under500": 78,
+      "over3000": 0
+    },
+    "9": {
+      "samples": 103,
+      "mean": 0,
+      "under500": 100,
+      "over3000": 0
+    },
+    "10": {
+      "samples": 1144,
+      "mean": 740,
+      "under500": 41,
+      "over3000": 0
+    },
+    "11": {
+      "samples": 2797,
+      "mean": 430,
+      "under500": 66,
+      "over3000": 0
+    },
+    "12": {
+      "samples": 7168,
+      "mean": 2550,
+      "under500": 16,
+      "over3000": 48
+    },
+    "13": {
+      "samples": 2042,
+      "mean": 110,
+      "under500": 95,
+      "over3000": 0
+    },
+    "14": {
+      "samples": 1536,
+      "mean": 10,
+      "under500": 100,
+      "over3000": 0
+    },
+    "15": {
+      "samples": 2569,
+      "mean": 240,
+      "under500": 85,
+      "over3000": 0
+    },
+    "16": {
+      "samples": 18204,
+      "mean": 4740,
+      "under500": 0,
+      "over3000": 95
+    },
+    "17": {
+      "samples": 2451,
+      "mean": 90,
+      "under500": 99,
+      "over3000": 0
+    },
+    "18": {
+      "samples": 10972,
+      "mean": 4070,
+      "under500": 0,
+      "over3000": 84
+    },
+    "19": {
+      "samples": 806,
+      "mean": 1530,
+      "under500": 0,
+      "over3000": 0
+    },
+    "20": {
+      "samples": 3110,
+      "mean": 1120,
+      "under500": 7,
+      "over3000": 0
+    },
+    "21": {
+      "samples": 179,
+      "mean": 30,
+      "under500": 98,
+      "over3000": 0
+    },
+    "22": {
+      "samples": 2522,
+      "mean": 1160,
+      "under500": 4,
+      "over3000": 0
+    },
+    "23": {
+      "samples": 244,
+      "mean": 410,
+      "under500": 59,
+      "over3000": 0
+    },
+    "24": {
+      "samples": 6879,
+      "mean": 2150,
+      "under500": 0,
+      "over3000": 20
+    },
+    "25": {
+      "samples": 3127,
+      "mean": 570,
+      "under500": 53,
+      "over3000": 0
+    },
+    "26": {
+      "samples": 2523,
+      "mean": 240,
+      "under500": 87,
+      "over3000": 0
+    },
+    "27": {
+      "samples": 3344,
+      "mean": 410,
+      "under500": 67,
+      "over3000": 0
+    },
+    "28": {
+      "samples": 27703,
+      "mean": 1940,
+      "under500": 6,
+      "over3000": 23
+    },
+    "29": {
+      "samples": 20347,
+      "mean": 1010,
+      "under500": 12,
+      "over3000": 0
+    },
+    "30": {
+      "samples": 8629,
+      "mean": 310,
+      "under500": 84,
+      "over3000": 0
+    },
+    "31": {
+      "samples": 3,
+      "mean": null
+    },
+    "32": {
+      "samples": 28,
+      "mean": 100,
+      "under500": 100,
+      "over3000": 0
+    },
+    "33": {
+      "samples": 2641,
+      "mean": 230,
+      "under500": 87,
+      "over3000": 0
+    }
+  }
+}

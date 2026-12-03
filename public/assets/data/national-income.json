@@ -1,0 +1,60 @@
+{
+  "period": "2025",
+  "scope": "中国大陆31个省级地区住户调查；全国参照，不代表任一省份或低收入劳动者",
+  "source": {
+    "id": "nbs-income-2025",
+    "title": "2025年居民收入和消费支出情况",
+    "publisher": "国家统计局",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html",
+    "published": "2026-01-19",
+    "checked": "2026-11-15",
+    "method": "分层、多阶段、与人口规模成比例抽样；约16万户记账调查，加权汇总",
+    "evidence": "原始发布页及方法已读取；尚未用独立微观调查复核",
+    "limitations": [
+      "含现金及实物收入，不等于到手工资",
+      "均值不是典型个人收入",
+      "城乡统计不等于收入阶层统计",
+      "不提供个人收入分布或抽样误差区间"
+    ]
+  },
+  "groups": [
+    {
+      "id": "low",
+      "label": "收入最低20%的家庭",
+      "meanIncome": 10150,
+      "medianIncome": null,
+      "note": "2025年全国住户调查按家庭人均收入排序后，最低五分之一家庭的组内人均均值；不是最低20%劳动者的工资，也不是每个人的收入上限。",
+      "sourceURL": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+    },
+    {
+      "id": "all",
+      "label": "全体居民",
+      "meanIncome": 43377,
+      "medianIncome": 36231,
+      "consumption": 29476,
+      "food": 8631,
+      "housing": 6397
+    },
+    {
+      "id": "urban",
+      "label": "城镇居民",
+      "meanIncome": 56502,
+      "medianIncome": 51115,
+      "consumption": 35869,
+      "food": 10155,
+      "housing": 8095
+    },
+    {
+      "id": "rural",
+      "label": "农村居民",
+      "meanIncome": 24456,
+      "medianIncome": 20711,
+      "consumption": 20259,
+      "food": 6434,
+      "housing": 3950
+    }
+  ],
+  "unit": "元/人/年，当年价格",
+  "monthlyFormula": "年度人均数 / 12，仅用于换算生活尺度，不是月薪或月度观测",
+  "housingWarning": "居住消费支出不能当作租金、房贷还款或购房成本，不用于计算租金负担"
+}

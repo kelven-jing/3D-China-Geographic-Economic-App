@@ -1,0 +1,366 @@
+/* main.css - Mineral Editorial (POS-01) Design System & Base Tokens */
+
+:root {
+  /* 1. Mineral Editorial Palette */
+  --bg-primary: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #FAFAF8;               /* Warm mineral paper */
+  --bg-panel-solid: #FAFAF8;
+  --bg-canvas: #dce8eb;              /* Soft Sea Mist 3D map backdrop */
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F4F6F8;
+  --bg-inset: #F4F6F8;               /* Table zebra & plot well */
+  --bg-zebra: #F4F6F8;
+  --bg-muted: #F8FAFC;
+  --bg-callout-info: #EEF6F4;        /* Mineral Pine Teal callout tint */
+  --bg-callout-warn: #FBF5EC;        /* Warm Ochre callout tint */
+
+  /* 2. Hairlines & Rules */
+  --border-color: #E5E9F0;
+  --border-subtle: #E5E9F0;
+  --border-strong: #CBD5E1;
+  --border-focus: #0F6B5E;
+  --border-active: #B45309;
+
+  /* 3. Ink Hierarchy */
+  --ink-navy: #182B49;               /* Deep Slate Navy: headers & table bars */
+  --text-heading: #182B49;
+  --text-primary: #2B303A;           /* High-contrast body ink */
+  --text-secondary: #475569;         /* Secondary prose */
+  --text-muted: #64748B;             /* Quiet notes & captions */
+
+  /* 4. Functional Accents */
+  --green: #0F6B5E;                  /* Mineral Pine Teal */
+  --pine-green: #0F6B5E;
+  --terracotta: #B45309;             /* Warm Ochre / Caution */
+  --accent-ochre: #C8922A;
+  --text-accent: #B45309;
+  --text-gold: #B45309;
+  --text-danger: #B45309;
+  --text-success: #0F6B5E;
+  --text-info: #0F6B5E;
+
+  /* 5. CJK + Latin Typography (Modern Sans Stack Only, No Legacy Serif Fallback on Windows) */
+  --font-display: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-serif: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, "JetBrains Mono", monospace;
+
+  /* 6. Crisp Editorial Geometry */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-full: 2px;
+
+  /* 7. Restrained Elevation (Zero shadow inside reading column) */
+  --shadow-sm: none;
+  --shadow-md: 0 2px 8px rgba(24, 43, 73, 0.08);
+  --shadow-lg: 0 8px 24px rgba(24, 43, 73, 0.14);
+
+  /* 8. Quiet Transitions */
+  --transition-fast: 0.14s ease;
+  --transition-normal: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.high-contrast {
+  --bg-primary: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-inset: #F1F5F9;
+  --bg-zebra: #F1F5F9;
+  --border-color: #0F172A;
+  --border-strong: #0F172A;
+  --ink-navy: #000000;
+  --text-heading: #000000;
+  --text-primary: #000000;
+  --text-secondary: #1E293B;
+  --text-muted: #334155;
+  --text-accent: #9A3412;
+  --text-danger: #9A3412;
+  --text-success: #065F46;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+:focus-visible {
+  outline: 2px solid #0F6B5E;
+  outline-offset: 2px;
+}
+
+:where(button, select) {
+  font: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: 6px 12px;
+  background: #FFFFFF;
+  color: var(--ink-navy);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+:where(button, select):hover {
+  background: #F1F5F9;
+}
+
+:where(button, select):disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+[hidden],
+button[hidden],
+select[hidden] {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==========================================================================
+   Loading Overlay
+   ========================================================================== */
+
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-panel);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.35s ease;
+  color: var(--text-primary);
+}
+
+.loading-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-navy);
+  letter-spacing: 0.04em;
+}
+
+.loading-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--border-color);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Sources Provenance Modal (Mineral Editorial Archive)
+   ========================================================================== */
+
+#sources-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 43, 73, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#sources-modal.visible {
+  display: flex;
+}
+
+.modal-container {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  width: 820px;
+  max-width: 95vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: 2px solid var(--ink-navy);
+  padding: 16px 26px;
+  background: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.modal-body {
+  padding: 20px 26px 26px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg-panel);
+}
+
+.source-item-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color var(--transition-fast);
+}
+
+.source-item-card.focused {
+  background: var(--bg-callout-info);
+  border-left: 3px solid var(--green);
+  padding-left: 14px;
+}
+
+.source-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.source-item-title {
+  font-family: var(--font-display);
+  color: var(--ink-navy);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.source-item-confidence {
+  font-size: 11.5px;
+  color: var(--green);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.source-item-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.source-item-notes {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.65;
+}
+
+.source-item-link a {
+  font-size: 11.5px;
+  color: var(--green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.source-item-link a:hover {
+  text-decoration: underline;
+}
+
+.source-special-card {
+  background: var(--bg-callout-info);
+  border: none;
+  border-left: 3px solid var(--green);
+  border-radius: 0;
+  padding: 14px 16px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-special-card.warning {
+  border-left: 3px solid var(--terracotta);
+  background: var(--bg-callout-warn);
+}
+
+.source-special-card h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.source-special-card p {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.7;
+}

@@ -1,0 +1,949 @@
+{
+  "period": "1991—2020气候常年态",
+  "resolution": "0.1°产品，重采样至显示格网；不能解释局地天气",
+  "source": "Beck et al. (2023), Scientific Data 10, 724",
+  "url": "https://doi.org/10.1038/s41597-023-02549-6",
+  "dataset": "https://doi.org/10.6084/m9.figshare.21789074",
+  "license": "CC BY 4.0（以Figshare数据集许可为准）",
+  "checked": "2026-11-15",
+  "legend": {
+    "1": {
+      "code": "Af",
+      "description": "Tropical, rainforest",
+      "rgb": [
+        0,
+        0,
+        255
+      ],
+      "label": "热带雨林"
+    },
+    "2": {
+      "code": "Am",
+      "description": "Tropical, monsoon",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "label": "热带季风"
+    },
+    "3": {
+      "code": "Aw",
+      "description": "Tropical, savannah",
+      "rgb": [
+        70,
+        170,
+        250
+      ],
+      "label": "热带干湿季"
+    },
+    "4": {
+      "code": "BWh",
+      "description": "Arid, desert, hot",
+      "rgb": [
+        255,
+        0,
+        0
+      ],
+      "label": "炎热荒漠"
+    },
+    "5": {
+      "code": "BWk",
+      "description": "Arid, desert, cold",
+      "rgb": [
+        255,
+        150,
+        150
+      ],
+      "label": "冷凉荒漠"
+    },
+    "6": {
+      "code": "BSh",
+      "description": "Arid, steppe, hot",
+      "rgb": [
+        245,
+        165,
+        0
+      ],
+      "label": "炎热半干旱"
+    },
+    "7": {
+      "code": "BSk",
+      "description": "Arid, steppe, cold",
+      "rgb": [
+        255,
+        220,
+        100
+      ],
+      "label": "冷凉半干旱"
+    },
+    "8": {
+      "code": "Csa",
+      "description": "Temperate, dry summer, hot summer",
+      "rgb": [
+        255,
+        255,
+        0
+      ],
+      "label": "温带夏干热夏"
+    },
+    "9": {
+      "code": "Csb",
+      "description": "Temperate, dry summer, warm summer",
+      "rgb": [
+        200,
+        200,
+        0
+      ],
+      "label": "温带夏干暖夏"
+    },
+    "10": {
+      "code": "Csc",
+      "description": "Temperate, dry summer, cold summer",
+      "rgb": [
+        150,
+        150,
+        0
+      ],
+      "label": "温带夏干凉夏"
+    },
+    "11": {
+      "code": "Cwa",
+      "description": "Temperate, dry winter, hot summer",
+      "rgb": [
+        150,
+        255,
+        150
+      ],
+      "label": "温带冬干热夏"
+    },
+    "12": {
+      "code": "Cwb",
+      "description": "Temperate, dry winter, warm summer",
+      "rgb": [
+        100,
+        200,
+        100
+      ],
+      "label": "温带冬干暖夏"
+    },
+    "13": {
+      "code": "Cwc",
+      "description": "Temperate, dry winter, cold summer",
+      "rgb": [
+        50,
+        150,
+        50
+      ],
+      "label": "温带冬干凉夏"
+    },
+    "14": {
+      "code": "Cfa",
+      "description": "Temperate, no dry season, hot summer",
+      "rgb": [
+        200,
+        255,
+        80
+      ],
+      "label": "温带湿润热夏"
+    },
+    "15": {
+      "code": "Cfb",
+      "description": "Temperate, no dry season, warm summer",
+      "rgb": [
+        100,
+        255,
+        80
+      ],
+      "label": "温带湿润暖夏"
+    },
+    "16": {
+      "code": "Cfc",
+      "description": "Temperate, no dry season, cold summer",
+      "rgb": [
+        50,
+        200,
+        0
+      ],
+      "label": "温带湿润凉夏"
+    },
+    "17": {
+      "code": "Dsa",
+      "description": "Cold, dry summer, hot summer",
+      "rgb": [
+        255,
+        0,
+        255
+      ],
+      "label": "冷温带夏干热夏"
+    },
+    "18": {
+      "code": "Dsb",
+      "description": "Cold, dry summer, warm summer",
+      "rgb": [
+        200,
+        0,
+        200
+      ],
+      "label": "冷温带夏干暖夏"
+    },
+    "19": {
+      "code": "Dsc",
+      "description": "Cold, dry summer, cold summer",
+      "rgb": [
+        150,
+        50,
+        150
+      ],
+      "label": "冷温带夏干凉夏"
+    },
+    "20": {
+      "code": "Dsd",
+      "description": "Cold, dry summer, very cold winter",
+      "rgb": [
+        150,
+        100,
+        150
+      ],
+      "label": "冷温带夏干严冬"
+    },
+    "21": {
+      "code": "Dwa",
+      "description": "Cold, dry winter, hot summer",
+      "rgb": [
+        170,
+        175,
+        255
+      ],
+      "label": "冷温带冬干热夏"
+    },
+    "22": {
+      "code": "Dwb",
+      "description": "Cold, dry winter, warm summer",
+      "rgb": [
+        90,
+        120,
+        220
+      ],
+      "label": "冷温带冬干暖夏"
+    },
+    "23": {
+      "code": "Dwc",
+      "description": "Cold, dry winter, cold summer",
+      "rgb": [
+        75,
+        80,
+        180
+      ],
+      "label": "冷温带冬干凉夏"
+    },
+    "24": {
+      "code": "Dwd",
+      "description": "Cold, dry winter, very cold winter",
+      "rgb": [
+        50,
+        0,
+        135
+      ],
+      "label": "冷温带冬干严冬"
+    },
+    "25": {
+      "code": "Dfa",
+      "description": "Cold, no dry season, hot summer",
+      "rgb": [
+        0,
+        255,
+        255
+      ],
+      "label": "冷温带湿润热夏"
+    },
+    "26": {
+      "code": "Dfb",
+      "description": "Cold, no dry season, warm summer",
+      "rgb": [
+        55,
+        200,
+        255
+      ],
+      "label": "冷温带湿润暖夏"
+    },
+    "27": {
+      "code": "Dfc",
+      "description": "Cold, no dry season, cold summer",
+      "rgb": [
+        0,
+        125,
+        125
+      ],
+      "label": "冷温带湿润凉夏"
+    },
+    "28": {
+      "code": "Dfd",
+      "description": "Cold, no dry season, very cold winter",
+      "rgb": [
+        0,
+        70,
+        95
+      ],
+      "label": "冷温带湿润严冬"
+    },
+    "29": {
+      "code": "ET",
+      "description": "Polar, tundra",
+      "rgb": [
+        178,
+        178,
+        178
+      ],
+      "label": "苔原型"
+    },
+    "30": {
+      "code": "EF",
+      "description": "Polar, frost",
+      "rgb": [
+        102,
+        102,
+        102
+      ],
+      "label": "冰雪型"
+    }
+  },
+  "regions": {
+    "0": [
+      {
+        "class": 3,
+        "share": 43.5
+      },
+      {
+        "class": 2,
+        "share": 39.8
+      },
+      {
+        "class": 11,
+        "share": 16.7
+      }
+    ],
+    "1": [
+      {
+        "class": 11,
+        "share": 31.9
+      },
+      {
+        "class": 14,
+        "share": 30.4
+      },
+      {
+        "class": 15,
+        "share": 17.4
+      },
+      {
+        "class": 2,
+        "share": 7.6
+      },
+      {
+        "class": 12,
+        "share": 7.3
+      },
+      {
+        "class": 3,
+        "share": 5.4
+      }
+    ],
+    "2": [
+      {
+        "class": 14,
+        "share": 72.1
+      },
+      {
+        "class": 11,
+        "share": 27.6
+      },
+      {
+        "class": 15,
+        "share": 0.2
+      },
+      {
+        "class": 12,
+        "share": 0.1
+      }
+    ],
+    "3": [
+      {
+        "class": 14,
+        "share": 99.7
+      },
+      {
+        "class": 15,
+        "share": 0.3
+      }
+    ],
+    "4": [
+      {
+        "class": 12,
+        "share": 57.3
+      },
+      {
+        "class": 11,
+        "share": 36.9
+      },
+      {
+        "class": 22,
+        "share": 3.0
+      },
+      {
+        "class": 23,
+        "share": 1.1
+      },
+      {
+        "class": 29,
+        "share": 1.0
+      },
+      {
+        "class": 6,
+        "share": 0.3
+      },
+      {
+        "class": 3,
+        "share": 0.2
+      },
+      {
+        "class": 7,
+        "share": 0.1
+      },
+      {
+        "class": 14,
+        "share": 0.0
+      },
+      {
+        "class": 15,
+        "share": 0.0
+      }
+    ],
+    "5": [
+      {
+        "class": 14,
+        "share": 48.8
+      },
+      {
+        "class": 11,
+        "share": 34.8
+      },
+      {
+        "class": 12,
+        "share": 16.2
+      },
+      {
+        "class": 15,
+        "share": 0.3
+      }
+    ],
+    "6": [
+      {
+        "class": 14,
+        "share": 100.0
+      }
+    ],
+    "7": [
+      {
+        "class": 14,
+        "share": 99.6
+      },
+      {
+        "class": 11,
+        "share": 0.3
+      },
+      {
+        "class": 15,
+        "share": 0.1
+      }
+    ],
+    "8": [
+      {
+        "class": 14,
+        "share": 100.0
+      }
+    ],
+    "9": [
+      {
+        "class": 14,
+        "share": 100.0
+      }
+    ],
+    "10": [
+      {
+        "class": 14,
+        "share": 52.5
+      },
+      {
+        "class": 11,
+        "share": 39.9
+      },
+      {
+        "class": 22,
+        "share": 6.5
+      },
+      {
+        "class": 15,
+        "share": 0.6
+      },
+      {
+        "class": 26,
+        "share": 0.4
+      },
+      {
+        "class": 12,
+        "share": 0.1
+      }
+    ],
+    "11": [
+      {
+        "class": 14,
+        "share": 64.4
+      },
+      {
+        "class": 11,
+        "share": 31.1
+      },
+      {
+        "class": 22,
+        "share": 3.6
+      },
+      {
+        "class": 26,
+        "share": 0.4
+      },
+      {
+        "class": 21,
+        "share": 0.3
+      },
+      {
+        "class": 15,
+        "share": 0.2
+      }
+    ],
+    "12": [
+      {
+        "class": 11,
+        "share": 32.9
+      },
+      {
+        "class": 29,
+        "share": 24.0
+      },
+      {
+        "class": 23,
+        "share": 19.0
+      },
+      {
+        "class": 12,
+        "share": 11.9
+      },
+      {
+        "class": 22,
+        "share": 9.4
+      },
+      {
+        "class": 14,
+        "share": 2.9
+      },
+      {
+        "class": 7,
+        "share": 0.1
+      },
+      {
+        "class": 6,
+        "share": 0.0
+      }
+    ],
+    "13": [
+      {
+        "class": 14,
+        "share": 79.8
+      },
+      {
+        "class": 11,
+        "share": 20.1
+      },
+      {
+        "class": 25,
+        "share": 0.1
+      }
+    ],
+    "14": [
+      {
+        "class": 14,
+        "share": 69.5
+      },
+      {
+        "class": 11,
+        "share": 30.0
+      },
+      {
+        "class": 21,
+        "share": 0.5
+      }
+    ],
+    "15": [
+      {
+        "class": 11,
+        "share": 62.3
+      },
+      {
+        "class": 21,
+        "share": 18.6
+      },
+      {
+        "class": 14,
+        "share": 11.6
+      },
+      {
+        "class": 7,
+        "share": 5.8
+      },
+      {
+        "class": 22,
+        "share": 1.7
+      }
+    ],
+    "16": [
+      {
+        "class": 29,
+        "share": 73.4
+      },
+      {
+        "class": 23,
+        "share": 8.8
+      },
+      {
+        "class": 7,
+        "share": 5.9
+      },
+      {
+        "class": 5,
+        "share": 3.8
+      },
+      {
+        "class": 22,
+        "share": 3.2
+      },
+      {
+        "class": 12,
+        "share": 2.5
+      },
+      {
+        "class": 11,
+        "share": 1.9
+      },
+      {
+        "class": 30,
+        "share": 0.3
+      },
+      {
+        "class": 27,
+        "share": 0.1
+      },
+      {
+        "class": 19,
+        "share": 0.0
+      }
+    ],
+    "17": [
+      {
+        "class": 21,
+        "share": 83.5
+      },
+      {
+        "class": 11,
+        "share": 11.1
+      },
+      {
+        "class": 7,
+        "share": 5.4
+      }
+    ],
+    "18": [
+      {
+        "class": 29,
+        "share": 64.3
+      },
+      {
+        "class": 5,
+        "share": 18.4
+      },
+      {
+        "class": 23,
+        "share": 10.9
+      },
+      {
+        "class": 7,
+        "share": 5.5
+      },
+      {
+        "class": 22,
+        "share": 0.9
+      },
+      {
+        "class": 30,
+        "share": 0.0
+      }
+    ],
+    "19": [
+      {
+        "class": 7,
+        "share": 46.0
+      },
+      {
+        "class": 5,
+        "share": 36.7
+      },
+      {
+        "class": 22,
+        "share": 17.2
+      },
+      {
+        "class": 23,
+        "share": 0.1
+      }
+    ],
+    "20": [
+      {
+        "class": 21,
+        "share": 33.8
+      },
+      {
+        "class": 11,
+        "share": 24.2
+      },
+      {
+        "class": 7,
+        "share": 21.7
+      },
+      {
+        "class": 22,
+        "share": 20.2
+      },
+      {
+        "class": 23,
+        "share": 0.1
+      }
+    ],
+    "21": [
+      {
+        "class": 7,
+        "share": 54.9
+      },
+      {
+        "class": 21,
+        "share": 45.1
+      }
+    ],
+    "22": [
+      {
+        "class": 22,
+        "share": 39.0
+      },
+      {
+        "class": 21,
+        "share": 35.9
+      },
+      {
+        "class": 7,
+        "share": 24.9
+      },
+      {
+        "class": 23,
+        "share": 0.3
+      }
+    ],
+    "23": [
+      {
+        "class": 21,
+        "share": 70.4
+      },
+      {
+        "class": 7,
+        "share": 25.9
+      },
+      {
+        "class": 22,
+        "share": 3.7
+      }
+    ],
+    "24": [
+      {
+        "class": 5,
+        "share": 42.1
+      },
+      {
+        "class": 22,
+        "share": 19.1
+      },
+      {
+        "class": 7,
+        "share": 15.3
+      },
+      {
+        "class": 23,
+        "share": 11.0
+      },
+      {
+        "class": 29,
+        "share": 7.0
+      },
+      {
+        "class": 21,
+        "share": 4.2
+      },
+      {
+        "class": 11,
+        "share": 1.2
+      }
+    ],
+    "25": [
+      {
+        "class": 7,
+        "share": 42.8
+      },
+      {
+        "class": 21,
+        "share": 32.8
+      },
+      {
+        "class": 22,
+        "share": 23.9
+      },
+      {
+        "class": 23,
+        "share": 0.4
+      }
+    ],
+    "26": [
+      {
+        "class": 21,
+        "share": 95.5
+      },
+      {
+        "class": 22,
+        "share": 3.1
+      },
+      {
+        "class": 7,
+        "share": 1.5
+      }
+    ],
+    "27": [
+      {
+        "class": 21,
+        "share": 58.4
+      },
+      {
+        "class": 22,
+        "share": 36.9
+      },
+      {
+        "class": 7,
+        "share": 3.9
+      },
+      {
+        "class": 23,
+        "share": 0.9
+      }
+    ],
+    "28": [
+      {
+        "class": 5,
+        "share": 62.3
+      },
+      {
+        "class": 29,
+        "share": 17.3
+      },
+      {
+        "class": 7,
+        "share": 14.3
+      },
+      {
+        "class": 27,
+        "share": 2.2
+      },
+      {
+        "class": 23,
+        "share": 1.6
+      },
+      {
+        "class": 26,
+        "share": 1.4
+      },
+      {
+        "class": 30,
+        "share": 0.7
+      },
+      {
+        "class": 22,
+        "share": 0.1
+      },
+      {
+        "class": 25,
+        "share": 0.1
+      }
+    ],
+    "29": [
+      {
+        "class": 7,
+        "share": 35.2
+      },
+      {
+        "class": 5,
+        "share": 30.2
+      },
+      {
+        "class": 22,
+        "share": 23.3
+      },
+      {
+        "class": 23,
+        "share": 7.5
+      },
+      {
+        "class": 21,
+        "share": 3.8
+      }
+    ],
+    "30": [
+      {
+        "class": 21,
+        "share": 46.4
+      },
+      {
+        "class": 22,
+        "share": 46.4
+      },
+      {
+        "class": 23,
+        "share": 7.2
+      }
+    ],
+    "31": [],
+    "32": [
+      {
+        "class": 11,
+        "share": 100.0
+      }
+    ],
+    "33": [
+      {
+        "class": 14,
+        "share": 63.0
+      },
+      {
+        "class": 11,
+        "share": 37.0
+      },
+      {
+        "class": 3,
+        "share": 0.0
+      }
+    ]
+  },
+  "limitations": "气候分类依赖温度、降水阈值，不是植被实测。省级比例由简化边界及显示格网近似面积加权，沿海小地区留空；不是作者发表的省级官方统计。"
+}

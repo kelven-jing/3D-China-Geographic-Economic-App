@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="山河与生计：面向地理与经济初学者的沉浸式 3D 中国地理经济与民生图景探索应用。以真实地形起伏为入口，聚焦普通人与低收入劳动者的生活现实。">
+  <title>山河与生计 — 中国地理经济与民生图景</title>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/charts.css">
+
+  <script>
+    window.__errors__ = [];
+    window.addEventListener('error', e => window.__errors__.push(e.message || String(e)));
+    window.addEventListener('unhandledrejection', e => window.__errors__.push(String(e.reason)));
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three.module.js",
+      "three/addons/": "./assets/vendor/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+  <div id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-title" data-i18n="loadingTitle">山河与生计 — 中国地理经济与民生图景</div>
+    <div class="loading-subtitle" data-i18n="loadingSubtitle">正在载入三维地形高程与民生统计档案</div>
+  </div>
+
+  <div id="app-container">
+    <header class="top-nav">
+      <div class="brand-section">
+        <strong class="brand-title" data-i18n="brandTitle">山河与生计</strong>
+        <span class="brand-subtitle" data-i18n="brandSubtitle">从山川走近生活</span>
+      </div>
+
+      <div class="quick-tools">
+        <button id="btn-reset-view" class="tool-btn" data-i18n="btnResetView" data-i18n-title="btnResetViewTitle" title="重置视角返回全国总览 (快捷键: R / Esc)">
+          返回全国
+        </button>
+        <button id="btn-open-sources" class="tool-btn" data-i18n="btnSources" data-i18n-title="btnSourcesTitle" title="查看权威出处与统计口径说明">
+          数据说明
+        </button>
+        <button id="btn-lang-toggle" class="tool-btn lang-toggle-btn" title="Switch interface language to English" aria-pressed="false">
+          EN
+        </button>
+        <button id="btn-toggle-contrast" class="tool-btn" data-i18n="btnContrast" data-i18n-title="btnContrastTitle" title="高对比度无障碍模式" hidden>
+          高对比度
+        </button>
+      </div>
+    </header>
+
+    <main class="main-layout" id="main-layout">
+      <div id="canvas-container" role="region" data-i18n-aria="mapAria" aria-label="3D 中国地形交互地图">
+        <div class="map-tools" data-i18n-aria="mapToolsAria" aria-label="地图显示设置"></div>
+
+        <!-- 兼容旧事件绑定用的隐藏控件组（不占用 .map-tools，且不重复主控件 ID） -->
+        <div class="layer-controls" role="tablist" hidden>
+          <button class="mode-btn active" data-mode="elevation" role="tab" aria-selected="true">自然地形</button>
+          <button class="mode-btn" data-mode="gdp" role="tab" aria-selected="false">经济总量</button>
+          <button class="mode-btn" data-mode="housing" role="tab" aria-selected="false">房价收入比</button>
+          <button class="mode-btn" data-mode="migration" role="tab" aria-selected="false">人口流动</button>
+        </div>
+        <div class="exaggeration-buttons" hidden>
+          <button class="pill-btn" data-ex="1.0">1.0x</button>
+          <button class="pill-btn active" data-ex="3.0">3.0x</button>
+          <button class="pill-btn" data-ex="5.0">5.0x</button>
+        </div>
+
+        <div class="map-labels"></div>
+
+        <div class="help" data-i18n="mapHelp">拖动旋转 | 滚轮缩放 | 悬停显示概要 | 点击深入</div>
+
+        <div id="hover-card">
+          <div class="hover-header">
+            <span class="hover-name">省份名称</span>
+            <span class="hover-seat">首府</span>
+          </div>
+          <div class="hover-stat-grid">
+            <div class="hover-stat-item">
+              <span class="hover-stat-label" data-i18n="hoverGdpLabel">2024 GDP</span>
+              <span id="hover-gdp" class="hover-stat-value">-</span>
+            </div>
+            <div class="hover-stat-item">
+              <span class="hover-stat-label" data-i18n="hoverPopLabel">常住人口</span>
+              <span id="hover-pop" class="hover-stat-value">-</span>
+            </div>
+          </div>
+          <div id="hover-badge" class="hover-badge">深度探索区</div>
+        </div>
+
+        <footer class="bottom-bar">
+          <div class="status-left">
+            <div class="status-item">
+              <span data-i18n="statusFocusLabel">聚焦：</span>
+              <span id="status-province" class="status-val">全国总览</span>
+            </div>
+            <div class="status-item">
+              <span data-i18n="statusCoordsLabel">坐标：</span>
+              <span id="status-coords" class="status-val">104.00°E, 35.50°N</span>
+            </div>
+            <div class="status-item">
+              <span data-i18n="statusElevLabel">采样高程：</span>
+              <span id="status-elev" class="status-val">-</span>
+            </div>
+          </div>
+
+          <div class="status-right">
+            <span id="status-exag-tag" class="disclaimer-tag">高程视觉夸张 60× (35°N等距圆柱近似)</span>
+          </div>
+        </footer>
+      </div>
+
+      <aside id="detail-panel" aria-label="省区详情深度数据专栏">
+        <div class="panel-placeholder">
+          <div class="national-overview-header">
+            <label for="region-select" class="field-label" data-i18n="regionSelectLabel">探索地区 (34 个省级行政区)</label>
+            <select id="region-select" class="region-select-control">
+              <option value="" data-i18n="regionSelectPlaceholder">全国总览与导读（点击地图或下拉选择）</option>
+            </select>
+            <h1 id="title" class="national-main-title" data-i18n="nationalHeadline">山川之间，人们怎样生活？</h1>
+            <p id="intro" class="editorial-lead" data-i18n="nationalLead">
+              沿真实三维地形起伏探索中国，在同一把客观标尺下观察自然地理、人口迁徙与普通人日常生计之间的结构性关联。
+            </p>
+          </div>
+        </div>
+
+        <div class="panel-header">
+          <div class="panel-title-area">
+            <div class="title-row">
+              <h2 id="panel-province-name" class="province-main-title">广东省</h2>
+              <div id="panel-province-badges" class="panel-badge-row"></div>
+            </div>
+            <div id="panel-province-meta" class="province-sub-meta"></div>
+            <div class="panel-compare-bar">
+              <label for="compare-province-select" class="panel-compare-label" data-i18n="compareLabel">双省对比</label>
+              <select id="compare-province-select" class="editorial-select">
+                <option value="" data-i18n="comparePlaceholder">选择对比省区...</option>
+              </select>
+              <button type="button" id="btn-exit-compare" class="editorial-ghost-btn" data-i18n="compareExit" hidden>退出对比</button>
+            </div>
+          </div>
+          <button id="close-panel-btn" class="close-panel-btn" data-i18n-title="closePanelTitle" title="返回全国总览 (Esc)" aria-label="返回全国总览">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M3 3l8 8M11 3l-8 8" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="panel-tabs" role="tablist" aria-label="阅读主题">
+          <button class="panel-tab-btn active" data-tab="tab-nature" role="tab" aria-pressed="true">自然与景观</button>
+          <button class="panel-tab-btn" data-tab="tab-economy" role="tab" aria-pressed="false">经济与人口</button>
+          <button class="panel-tab-btn" data-tab="tab-livelihood" role="tab" aria-pressed="false">劳动与生活</button>
+        </nav>
+
+        <div id="panel-tab-content" class="panel-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="sources-modal" role="dialog" aria-modal="true" aria-labelledby="modal-sources-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div id="modal-sources-title" class="modal-title" data-i18n="sourceModalTitle">权威数据源、查证时间、置信度评级与口径声明</div>
+        <button id="close-sources-modal-btn" class="close-panel-btn" data-i18n-aria="closeSourcesAria" aria-label="关闭数据来源说明">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 3l8 8M11 3l-8 8" />
+          </svg>
+        </button>
+      </div>
+      <div id="sources-list-container" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

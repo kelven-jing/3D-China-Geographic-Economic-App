@@ -1,0 +1,48 @@
+name: Data Audit CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run NBS & statistical integrity audit
+        run: python scripts/audit_data.py
+
+      - name: Verify JavaScript ESM syntax
+        run: |
+          find public/js -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Verify terrain binary asset sizes
+        run: |
+          python - << 'EOF'
+          from pathlib import Path
+          checks = {
+              "public/assets/elevation.bin": 786432,
+              "public/assets/region-grid.bin": 393216,
+          }
+          for rel, expected in checks.items():
+              size = Path(rel).stat().st_size
+              assert size == expected, f"{rel}: expected {expected} bytes, got {size}"
+              print(f"OK: {rel} ({size} bytes)")
+          EOF
